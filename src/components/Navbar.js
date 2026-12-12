@@ -1,19 +1,19 @@
-"use client";
-
 import ThemeToggle from "./ThemeToggle";
 
-function Navbar() {
+export default function Navbar() {
   return (
     <header className="navbar">
-      <a href="#home" className="logo">
-        MKP
-      </a>
-
-      <div className="nav-actions">
+      <div className="wrap navbar-row">
+        <a href="#home" className="logo" aria-label="Mark Kenneth Peña, back to top">
+          MKP
+        </a>
+        <nav aria-label="Main">
+          <a href="#projects">Projects</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
+        </nav>
         <ThemeToggle />
       </div>
     </header>
   );
 }
-
-export default Navbar;

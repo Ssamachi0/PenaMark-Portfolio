@@ -1,23 +1,28 @@
-"use client";
-
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import About from "../components/About";
-import Skills from "../components/Skills";
 import Projects from "../components/Projects";
+import Achievements from "../components/Achievements";
+import Skills from "../components/Skills";
+import About from "../components/About";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
 export default function Home() {
   return (
-    <main>
+    <>
+      <a href="#projects" className="skip-link">
+        Skip to projects
+      </a>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
+      <main>
+        <Hero />
+        <Projects />
+        <Achievements />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

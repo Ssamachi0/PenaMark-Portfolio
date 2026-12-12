@@ -1,30 +1,30 @@
-'use client';
-
-import { motion } from 'framer-motion';
+import Reveal from "./Reveal";
 
 export default function About() {
-
-    return (
-        <motion.section
-            id="about"
-            className="card"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-        >
-
-            <h2>About Me</h2>
-
-            <img
-                src="/profile.jpg"
-                alt="Profile"
-                className="profile-image"
-            />
-
-            <p>Hello, I'm Mark Kenneth B. Peña.</p>
-            <p>I aspire to become a web developer and game developer.</p>
-            <p>I enjoy gaming and learning at my own pace.</p>
-
-        </motion.section>
-    );
+  return (
+    <section id="about" className="section section-ruled">
+      <Reveal className="wrap side-by-side">
+        <h2>About me</h2>
+        <div className="about">
+          <img
+            src="/profile-portrait.webp"
+            width="420"
+            height="525"
+            loading="lazy"
+            alt="Mark Kenneth Peña"
+          />
+          <div>
+            <p className="project-lead">
+              I&apos;m an IT student at STI College San Jose del Monte, and I want to
+              become a web and game developer.
+            </p>
+            <p>
+              I enjoy gaming and learning at my own pace. I&apos;m looking for an
+              internship or entry-level role in software or web development.
+            </p>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
 }

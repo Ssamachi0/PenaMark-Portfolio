@@ -1,39 +1,22 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo } from "react";
 
 const ThemeContext = createContext(null);
 
+// The "dark" class on <html> is the single source of truth.
+// layout.js sets it before the first paint; this only switches and saves it.
 export function ThemeProvider({ children }) {
-  const [darkMode, setDarkMode] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    setDarkMode(savedTheme ? savedTheme === "dark" : prefersDark);
-    setMounted(true);
+  const toggleTheme = useCallback(() => {
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Private browsing can block storage. The switch still works for this visit.
+    }
   }, []);
 
-  useEffect(() => {
-    if (!mounted) return;
-
-    document.documentElement.classList.toggle("dark", darkMode);
-    document.body.classList.toggle("dark", darkMode);
-    document.body.classList.toggle("light", !darkMode);
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode, mounted]);
-
-  const value = useMemo(
-    () => ({
-      darkMode,
-      toggleTheme: () => setDarkMode((prev) => !prev),
-    }),
-    [darkMode]
-  );
+  const value = useMemo(() => ({ toggleTheme }), [toggleTheme]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
